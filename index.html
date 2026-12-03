@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Dokumen PDF per Desa</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fef3c7 100%);
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #1d4ed8, #0f766e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      font-size: 0.94rem;
+      color: #475569;
+      margin-bottom: 20px;
+    }
+
+    /* Tombol Utama Paling Atas */
+    .top-action {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .btn-utama {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.02rem;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-utama:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(30, 58, 138, 0.3);
+      filter: brightness(1.08);
+    }
+
+    .btn-utama:active {
+      transform: translateY(0);
+    }
+
+    .grid-desa {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 15px 18px;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
+      filter: brightness(1.05);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+    }
+
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    /* Palet warna per tombol agar mudah dibedakan & tetap harmonis */
+    .c1 { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+    .c2 { background: linear-gradient(135deg, #0284c7, #06b6d4); }
+    .c3 { background: linear-gradient(135deg, #0d9488, #10b981); }
+    .c4 { background: linear-gradient(135deg, #16a34a, #4ade80); color: #052e16; }
+    .c5 { background: linear-gradient(135deg, #d97706, #f59e0b); color: #fffbeb; }
+    .c6 { background: linear-gradient(135deg, #ea580c, #fb923c); }
+    .c7 { background: linear-gradient(135deg, #e11d48, #fb7185); }
+    .c8 { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+    .c9 { background: linear-gradient(135deg, #4f46e5, #818cf8); }
+
+    .c4 .icon {
+      background: rgba(5, 46, 22, 0.12);
+      color: #052e16;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="header-badge">DATA ATS 2026</span>
+    <h1>Unduh Dokumen per Desa</h1>
+    <p class="subtitle">Unduh form verifikasi atau pilih salah satu desa di bawah ini untuk mengunduh file PDF.</p>
+
+    <!-- Tombol Paling Atas -->
+    <div class="top-action">
+      <a class="btn-utama" href="https://drive.google.com/uc?export=download&id=1tZLtInuW8VEcAeDCrrO9OJgBQiGTmFAA" target="_blank" rel="noopener noreferrer">
+        <span>Form Verifikasi ATS</span>
+        <span class="icon">⬇</span>
+      </a>
+    </div>
+
+    <!-- Grid 9 Desa -->
+    <div class="grid-desa">
+      <a class="btn-download c1" href="https://drive.google.com/uc?export=download&id=1h7D_sjRaGOvcDGCaShd2Pf3Na9oFKXlp" target="_blank" rel="noopener noreferrer">
+        <span>Gujeg</span>
+        <span class="icon">⬇</span>
+      </a>
+
+      <a class="btn-download c2" href="https://drive.google.com/uc?export=download&id=1oiZzgE1-RhY4VCYwOBm9l0_uHhibq4Xt" target="_blank" rel="noopener noreferrer">
+        <span>Kalianyar</span>
+        <span class="icon">⬇</span>
+      </a>
+
+      <a class="btn-download c3" href="https://drive.google.com/uc?export=download&id=10Dde2u3g4G2oUrtx4nwaK56ShLn8feK4" target="_blank" rel="noopener noreferrer">
+        <span>Karanganyar</span>
+        <span class="icon">⬇</span>
+      </a>
+
+      <a class="btn-download c4" href="https://drive.google.com/uc?export=download&id=14CMNjnBCAWhqsZe-5GXFPtgZJq8lqbbt" target="_blank" rel="noopener noreferrer">
+        <span>Lemahtamba</span>
+        <span class="icon">⬇</span>
+      </a>
+
+      <a class="btn-download c5" href="https://drive.google.com/uc?export=download&id=1UhvzqODceNzvF3NuCaA3iV3GqwyTpKIi" target="_blank" rel="noopener noreferrer">
+        <span>Panguragan</span>
+        <span class="icon">⬇</span>
+      </a>
+
+      <a class="btn-download c6" href="https://drive.google.com/uc?export=download&id=1Ij1ZFi0Lo0h07ay02qlBGJszhb3nzLZ_" target="_blank" rel="noopener noreferrer">
+        <span>Panguragan Kulon</span>
+        <span class="icon">⬇</span>
+      </a>
+
+      <a class="btn-download c7" href="https://drive.google.com/uc?export=download&id=1OQDzmcCS1ocCvpM8WDJ-Xr04Kxuj9rjl" target="_blank" rel="noopener noreferrer">
+        <span>Panguragan Wetan</span>
+        <span class="icon">⬇</span>
+      </a>
+
+      <a class="btn-download c8" href="https://drive.google.com/uc?export=download&id=1NoWIZCI-9r1sdJF8BZwxSLRPtcXPVw6T" target="_blank" rel="noopener noreferrer">
+        <span>Panguragan Lor</span>
+        <span class="icon">⬇</span>
+      </a>
+
+      <a class="btn-download c9" href="https://drive.google.com/uc?export=download&id=1eb8_ubOoVujUSLd_RXIEb1LVJCtbGtRF" target="_blank" rel="noopener noreferrer">
+        <span>Kroya</span>
+        <span class="icon">⬇</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
